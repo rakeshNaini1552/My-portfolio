@@ -168,9 +168,7 @@ function parse({lines, links}) {
       /\s*\(.*\)/,
       ""
     ),
-    phone: pick(/\+?\d?[\s-]*\(?\d{3}\)?[\s-]*\d{3}[\s-]*\d{4}/).trim(),
     email: pick(/[\w.+-]+@[\w-]+\.[\w.]+/),
-    linkedin: links.find(l => /linkedin\.com/i.test(l)) || "",
     github: links.find(l => /github\.com/i.test(l)) || "",
     summary: tidy(
       get("summary")
