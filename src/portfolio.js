@@ -1,448 +1,319 @@
-/* Change this file to get your personal Portfolio */
+/* What the résumé doesn't say.
 
-// To change portfolio colors globally go to the  _globalColor.scss file
+   Name, contact details, jobs, skills and education come from
+   resume/resume.docx. Replace that file and the site follows; see the README.
+   This file holds the rest: projects, certificate links and small corrections. */
 
-import emoji from "react-easy-emoji";
-import splashAnimation from "./assets/lottie/splashAnimation"; // Rename to your file name for custom animation
+// A sentence under your name. Leave empty to use the first one of the résumé's summary.
+const intro = "";
 
-// Splash Screen
+const showOpenToWork = false; // true puts "Open to new opportunities" on the résumé tile
 
-const splashScreen = {
-  enabled: false, // set false to disable splash screen
-  animation: splashAnimation,
-  duration: 2000 // Set animation duration as per your animation
+// Jobs the résumé doesn't list yet. One is dropped as soon as the résumé names the company.
+const newJobs = [
+  {
+    company: "McKesson",
+    role: "Software Developer",
+    date: "Dec 2026 – Present",
+    summary:
+      "Just started, working on software for warehouse management and healthcare distribution.",
+    points: []
+  }
+];
+
+// End dates for jobs the résumé still calls "Present". Ignored once the résumé has its own.
+const ended = {
+  Walmart: "Nov 2026"
 };
 
-// Summary And Greeting Section
+// Degrees the résumé leaves out
+const moreEducation = [
+  {
+    school: "Jawaharlal Nehru Technological University",
+    degree: "Bachelor of Technology in Computer Science",
+    date: "",
+    gpa: "3.6"
+  }
+];
 
-const illustration = {
-  animated: true // Set to false to use static SVG
+/* Skills worth a button that the résumé mentions in its text but doesn't list,
+   by the résumé's own group name. */
+const moreSkills = {
+  "Cloud Platforms": ["AWS", "Azure"]
 };
 
-const greeting = {
-  username: "Rakesh Naini",
-  title: "Hi all, I'm Rakesh Naini",
-  subTitle: emoji(
-  "Full stack developer, I am passionate about building user-centric applications and constantly seek opportunities to learn and grow in the tech landscape. Feel free to explore my projects and connect with me on LinkedIn or GitHub!"),
-  roles: [
-    "Full Stack Developer",
-    "Java & Spring Boot Engineer",
-    "React / Angular Developer",
-    "AWS & Cloud Practitioner",
-    "Problem Solver"
-  ], // Rotating typewriter roles shown under the title. Set to [] to hide.
-  badge: "Open to new opportunities", // Small pill above the title. Set to "" to hide.
-  floatingChips: ["☕ Java", "⚛️ React", "☁️ AWS", "🐳 Docker"], // Chips floating around the photo. Set to [] to hide.
-  resumeLink:
-    "https://github.com/user-attachments/files/22127029/resume.pdf", // Set to empty to hide the button
-  displayGreeting: true // Set false to hide this section, defaults to true
+// Badges and links for certificates, matched by words in the résumé's line
+const certificateLinks = [
+  {
+    match: /aws.*developer/i,
+    title: "AWS Certified Developer, Associate",
+    image: require("./assets/images/aws-developer.webp"),
+    url: "https://www.credly.com/badges/35822e6a-3a74-4508-884b-d89367f19f39/linked_in?t=sp9bsb"
+  }
+];
+
+// Certificates that aren't on the résumé
+const moreCertificates = [
+  {
+    title: "Wells Fargo software engineering simulation",
+    text: "System design, REST APIs and Spring.",
+    url: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/nkmk7gJitYs4TBvoA/9Wvq4L2WCFQDyyPp3_nkmk7gJitYs4TBvoA_eTyfdZkqdb3o2QAo4_1754437654187_completion_certificate.pdf"
+  },
+  {
+    title: "JPMorgan Chase software engineering simulation",
+    text: "Apache Kafka, REST APIs, Spring and H2.",
+    url: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/J.P.%20Morgan/E6McHJDKsQYh79moz_JPMorgan%20Chase%20&%20Co_eTyfdZkqdb3o2QAo4_1729731006939_completion_certificate.pdf"
+  }
+];
+
+const contact = {
+  title: "Let's talk",
+  text: "About a role, a project, or just to say hello."
 };
 
-// Social Media Links
-
-const socialMediaLinks = {
-  github: "https://github.com/rakeshNaini1552",
-  linkedin: "https://www.linkedin.com/in/rakeshn9182/",
-  gmail: "rakeshmudhiraj591@gmail.com",
-  display: true // Set true to display this section, defaults to false
-};
-
-// Skills Section
-
-const skillsSection = {
-  title: "What I do",
-  subTitle: "FULL STACK DEVELOPER WHO WANTS TO EXPLORE EVERY TECH STACK",
-  skills: [
-    emoji(
-      "⚡ Develop highly interactive Front end / User Interfaces for your web and mobile applications"
-    ),
-    emoji("⚡ Progressive Web Applications ( PWA ) in normal and SPA Stacks"),
-    emoji(
-      "⚡ Integration of third party services such as Firebase/ AWS / Digital Ocean"
-    )
-  ],
-
-  /* Make Sure to include correct Font Awesome Classname to view your icon
-https://fontawesome.com/icons?d=gallery */
-
-  softwareSkills: [
-    {
-      skillName: "java",
-      fontAwesomeClassname: "fab fa-java"
-    },
-    {
-      skillName: "python",
-      fontAwesomeClassname: "fab fa-python"
-    },
-    {
-      skillName: "JavaScript",
-      fontAwesomeClassname: "fab fa-js"
-    },
-    {
-      skillName: "reactjs",
-      fontAwesomeClassname: "fab fa-react"
-    },
-    {
-      skillName: "nodejs",
-      fontAwesomeClassname: "fab fa-node"
-    },
-    {
-      skillName: "html-5",
-      fontAwesomeClassname: "fab fa-html5"
-    },
-    {
-      skillName: "css3",
-      fontAwesomeClassname: "fab fa-css3-alt"
-    },
-    {
-      skillName: "sass",
-      fontAwesomeClassname: "fab fa-sass"
-    },
-    {
-      skillName: "npm",
-      fontAwesomeClassname: "fab fa-npm"
-    },
-    {
-      skillName: "sql-database",
-      fontAwesomeClassname: "fas fa-database"
-    },
-    {
-      skillName: "Git",
-      fontAwesomeClassname: "fas fa-code-branch"
-    },
-    {
-      skillName: "aws",
-      fontAwesomeClassname: "fab fa-aws"
-    },
-    {
-      skillName: "azure",
-      fontAwesomeClassname: "fas fa-azure"
-    },
-    {
-      skillName: "docker",
-      fontAwesomeClassname: "fab fa-docker"
-    },
-    {
-      skillName: "ubuntu",
-      fontAwesomeClassname: "fab fa-ubuntu"
-    },
-    {
-      skillName: "linux",
-      fontAwesomeClassname: "fab fa-linux"
-    },
-  ],
-  display: true // Set false to hide this section, defaults to true
-};
-
-// Education Section
-
-const educationInfo = {
-  display: true, // Set false to hide this section, defaults to true
-  schools: [
-    {
-      schoolName: "University of Missouri - Kansas City",
-      logo: require("./assets/images/umkc-logo.png"),
-      subHeader: "Master of Science in Computer Science",
-      duration: "January 2023 - December 2024",
-      desc: "",
-      descBullets: [
-        "GPA: 3.9/4.0"
-      ]
-    },
-    {
-      schoolName: "Jawaharlal Nehru Technological University",
-      logo: require("./assets/images/jntu.png"),
-      subHeader: "Bachelor of Technology in Computer Science",
-      duration: "",
-      desc: "Ranked top 10% in the program. Took courses about Software Engineering, Web Security and Advance Operating Systems",
-      descBullets: ["GPA: 3.6/4.0"]
-    }
-  ]
-};
-
-
-// Work experience section
-
-const workExperiences = {
-  display: true, //Set it to true to show workExperiences Section
-  experience: [
-    {
-      role: "Senior Software Engineer",
-      company: "Walmart",
-      companylogo: require("./assets/images/walmart.jpg"),
-      date: "Sep 2025 – Present",
-      desc: "Leading backend engineering for Sam's Club fulfillment and the Transactions Backend (Cart/Checkout), building event-driven microservices with Java 17/21, Spring Boot, Kafka, and Azure Cosmos DB to handle 50K+ orders/day at scale.",
-      descBullets: [
-      ]
-    },
-    {
-      role: "Java Full-stack Developer",
-      company: "Bon Secours Mercy Health",
-      companylogo: require("./assets/images/bsmh.jpg"),
-      date: "Jul 2024 – Sep 2025",
-      desc: "Reduced claim lookup delays by delivering Java 11 Spring Boot REST/GraphQL APIs, scaling with Kafka + AWS EKS, and improving UI performance 35% with React 18 + Redux.",
-      descBullets: [
-      //   "Designed and delivered RESTful and GraphQL APIs in Java 11 Spring Boot, cutting insurance claim lookup times by 40% and improving SLA compliance across 12+ hospital networks.",
-      //   "Built React 18 components with Redux and TypeScript, reducing UI payload size by 35% for care managers handling patient eligibility and claims data.",
-      //   "Architected event-driven microservices with Apache Kafka and AWS EKS, delivering asynchronous claim updates with 99.95% uptime and complete audit trails.",
-      //   "Modeled complex insurance data in PostgreSQL and MongoDB Atlas; implemented indexed joins, sequences, and TTL policies for HIPAA-driven retention compliance.",
-      //   "Involved in design reviews, mentored junior developers on Spring Security 6, OAuth2/JWT, and RBAC enforcement for PHI access control."
-      ]
-    },
-    {
-      role: "Java Full-stack Developer",
-      company: "Bank of Montreal",
-      companylogo: require("./assets/images/bmo.jpg"),
-      date: "May 2023 – Jun 2024",
-      desc: "Solved high-latency trade reconciliation by developing Java 17 Spring Boot + Spring Batch microservices, integrating with PostgreSQL/Oracle, and building React monitoring tools deployed on Azure AKS.",
-      descBullets:[
-        // "Developed Spring Boot microservices in Java 17 for regulatory trade compliance, integrating with PostgreSQL and Oracle to support intraday reconciliation of 500K+ trades/day.",
-        // "Built secure REST APIs with Spring MVC and custom error handling; integrated OAuth2/JWT for tiered partner and internal access.",
-        // "Created Angular-free micro frontends with React for internal monitoring tools, improving load time by 30% for compliance dashboards.",
-        // "Implemented Spring Batch pipelines for high-volume Oracle data ingestion, reducing reconciliation delays by 25%.",
-        // "Managed CI/CD with Azure DevOps and Helm on AKS; enhanced rollout reliability to achieve zero-downtime deployments."
-      ]
-    },
-    {
-      role: "Java Developer",
-      company: "VMware",
-      companylogo: require("./assets/images/vmware.jpg"),
-      date: "Aug 2021 – Sep 2022",
-      desc: "Addressed monolithic release bottlenecks by migrating to Java 11 Spring Boot microservices on PCF, optimizing MongoDB with indexes, and reducing defects via JavaScript + Bootstrap validation tools.",
-      descBullets:[
-        // "Migrated a legacy monolith to Java 11 Spring Boot microservices, enabling modular deployments on PCF with centralized configuration and faster feature delivery.",
-        // "Designed backend APIs using layered Spring architecture and repository patterns; optimized MongoDB collections with compound indexes for fast environment metadata retrieval.",
-        // "Built internal validation tools in JavaScript and Bootstrap to simulate configuration payloads, reducing pre-release defects by 20%.",
-        // "Collaborated with product teams to ensure fault-tolerant service orchestration for global datacenter provisioning."
-      ]
-    },
-    {
-      role: "Software Engineer",
-      company: "Astrazeneca",
-      companylogo: require("./assets/images/astrazeneca.jpg"),
-      date: "Dec 2019 – Aug 2021",
-      desc: "Solved slow regulatory data ingestion by building Java 8 Spring Boot microservices, migrating SOAP to REST/OpenAPI, and tuning PostgreSQL + Cassandra, enabling faster audits and scalable Kubernetes deployments.",
-      descBullets:[
-        // "Built Java 8 Spring Boot microservices for pharmacovigilance data ingestion, processing millions of clinical adverse event records annually.",
-        // "Developed REST APIs with Spring MVC, integrating Resilience4j for retries/fallbacks to ensure 99.9% message delivery.",
-        // "Tuned PostgreSQL and Cassandra for timestamp-indexed, high-volume audit trail queries, reducing latency by 40%.",
-        // "Migrated SOAP services to REST/OpenAPI 3, cutting inter-service communication overhead by 50%.",
-        // "Deployed containerized ingestion flows on Kubernetes with autoscaling for seasonal regulatory reporting spikes."
-      ]
-    }
-  ]
-};
-
-
-// Some big projects you have worked on
-
+/* Projects
+   span:    how many of the grid's 12 columns the tile takes; keep each row at 12
+   diagram: how the project works. Nodes sit on a grid ([column, row], from 0);
+            links are [from, to], plus "both" when traffic runs both ways */
 const bigProjects = {
-  title: "My Projects",
-  subtitle: "PROJECTS THAT I HAVE WORKED ON!",
+  display: true,
+  title: "Projects",
   projects: [
     {
-      projectName: "JobPilot Platform",
-      projectDesc: "Cloud-hosted, multi-user AI job-search platform that discovers jobs daily, matches and ranks them against resumes with AI, generates tailored resumes/cover letters/recruiter messages, tracks applications through an ATS-style pipeline, and exposes a RAG-powered chat assistant. Built as a modular monolith with FastAPI, SQLAlchemy 2, Celery, PostgreSQL + pgvector, Redis, and a React + TypeScript + MUI frontend.",
+      projectName: "JobPilot",
+      span: 7,
+      projectDesc:
+        "An AI job-search platform. It finds jobs on a schedule, scores each one against your resume, drafts tailored applications, tracks every one of them, and answers questions about your search.",
+      uses: [
+        "Python",
+        "FastAPI",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "REST"
+      ],
+      diagram: {
+        nodes: {
+          web: ["Web app", 0, 1],
+          api: ["FastAPI", 1, 1],
+          db: ["PostgreSQL", 2, 0],
+          worker: ["Worker", 3, 1],
+          jobs: ["Job sources", 4, 0],
+          redis: ["Redis", 2, 2],
+          ai: ["AI models", 4, 2],
+          clock: ["Scheduler", 1, 2]
+        },
+        links: [
+          ["web", "api"],
+          ["api", "db", "both"],
+          ["api", "redis"],
+          ["clock", "redis"],
+          ["redis", "worker"],
+          ["worker", "db"],
+          ["worker", "jobs", "both"],
+          ["worker", "ai", "both"]
+        ]
+      },
       footerLink: [
         {
-          name: "Visit project repo",
+          name: "Code",
           url: "https://github.com/rakeshNaini1552/jobpilot-platform"
         }
       ]
     },
     {
-      projectName: "Distributed Checkout Platform",
-      projectDesc: "AI-powered, event-driven microservices platform built with Spring Boot, FastAPI, React, and Kafka. Implements a choreography-based saga pattern and LangChain-powered AI recommendations, fully containerized with Docker Compose.",
+      projectName: "Distributed checkout",
+      span: 5,
+      projectDesc:
+        "Event-driven checkout with no central coordinator. Each service reacts to Kafka events, and an order is confirmed or rejected once stock is checked.",
+      uses: [
+        "Java",
+        "Spring Boot",
+        "Kafka",
+        "Python",
+        "FastAPI",
+        "React",
+        "PostgreSQL",
+        "Docker",
+        "REST"
+      ],
+      diagram: {
+        nodes: {
+          web: ["React app", 0, 1],
+          gate: ["Gateway", 1, 1],
+          users: ["Users", 1, 0],
+          orders: ["Orders", 2, 1],
+          products: ["Products", 2, 0],
+          ai: ["AI service", 2, 2],
+          kafka: ["Kafka", 3, 1],
+          stock: ["Inventory", 4, 1]
+        },
+        links: [
+          ["web", "gate"],
+          ["gate", "users"],
+          ["gate", "orders"],
+          ["orders", "products"],
+          ["orders", "ai"],
+          ["orders", "kafka", "both"],
+          ["kafka", "stock", "both"]
+        ]
+      },
       footerLink: [
         {
-          name: "Visit project repo",
+          name: "Code",
           url: "https://github.com/rakeshNaini1552/distributed-checkout-platform"
         }
       ]
     },
     {
-      projectName: "Review Sentiment Analysis",
-      projectDesc: "Full-stack NLP sentiment analysis app that classifies restaurant reviews as positive or negative, with two interchangeable model backends (DistilBERT and Naive Bayes) selectable from a React/Vite UI, served via a FastAPI REST API.",
+      projectName: "Review sentiment",
+      span: 5,
+      projectDesc:
+        'Reads a restaurant review and says whether it is positive or negative. Switch models to see DistilBERT understand "not bad" where Naive Bayes doesn\'t.',
+      uses: ["Python", "FastAPI", "React", "Docker", "REST"],
+      diagram: {
+        nodes: {
+          web: ["React app", 0, 1],
+          api: ["FastAPI", 1, 1],
+          bert: ["DistilBERT", 2, 0],
+          bayes: ["Naive Bayes", 2, 2],
+          out: ["Verdict", 3, 1]
+        },
+        links: [
+          ["web", "api"],
+          ["api", "bert"],
+          ["api", "bayes"],
+          ["bert", "out"],
+          ["bayes", "out"]
+        ]
+      },
       footerLink: [
         {
-          name: "Visit project repo",
-          url: "https://github.com/rakeshNaini1552/review-sentiment-analysis"
-        },
-        {
-          name: "Live Demo",
+          name: "Live demo",
           url: "https://review-sentiment-analysis-lac.vercel.app/"
-        }
-      ]
-    },
-    {
-      projectName: "Image Caption Generator (BLIP + LSTM)",
-      projectDesc: "Full-stack image captioning application generating natural language descriptions from images, powered by a pretrained BLIP model and a custom-trained LSTM+CNN model, with a FastAPI backend and React frontend.",
-      footerLink: [
-        {
-          name: "Visit project repo",
-          url: "https://github.com/rakeshNaini1552/Image-Caption-Generator-BLIP-LSTM"
         },
         {
-          name: "Live Demo",
+          name: "Code",
+          url: "https://github.com/rakeshNaini1552/review-sentiment-analysis"
+        }
+      ]
+    },
+    {
+      projectName: "Image captions",
+      span: 7,
+      projectDesc:
+        "Describes a picture in plain language, using either a pretrained BLIP model or an LSTM decoder I trained on features from ResNet50.",
+      uses: ["Python", "FastAPI", "React", "Docker", "REST"],
+      diagram: {
+        nodes: {
+          web: ["React app", 0, 1],
+          api: ["FastAPI", 1, 1],
+          blip: ["BLIP", 2.5, 0],
+          cnn: ["ResNet50", 2, 2],
+          lstm: ["LSTM", 3, 2],
+          out: ["Caption", 4, 1]
+        },
+        links: [
+          ["web", "api"],
+          ["api", "blip"],
+          ["api", "cnn"],
+          ["cnn", "lstm"],
+          ["blip", "out"],
+          ["lstm", "out"]
+        ]
+      },
+      footerLink: [
+        {
+          name: "Live demo",
           url: "https://image-caption-generator-blip-lstm.vercel.app/"
+        },
+        {
+          name: "Code",
+          url: "https://github.com/rakeshNaini1552/Image-Caption-Generator-BLIP-LSTM"
         }
       ]
     },
     {
-      image: require("./assets/images/lea.png"),
-      projectName: "LEA - Judiciary Case Management System",
-      projectDesc: "User-friendly web application for clients and lawyers to manage cases with features like video calls and chat-box.",
+      projectName: "Pharmacy supply",
+      span: 6,
+      projectDesc:
+        "Five Spring services that run a pharmacy's medicine supply: stock, supply, representative schedules, sign-in and the portal in front of them.",
+      uses: ["Java", "Spring Boot", "REST"],
+      diagram: {
+        nodes: {
+          portal: ["Portal", 0, 1],
+          supply: ["Supply", 1, 0],
+          visits: ["Schedules", 1, 2],
+          stock: ["Stock", 2, 1],
+          auth: ["Sign-in", 3, 1]
+        },
+        links: [
+          ["portal", "supply"],
+          ["portal", "visits"],
+          ["portal", "stock"],
+          ["supply", "stock"],
+          ["visits", "stock"],
+          ["stock", "auth"]
+        ]
+      },
       footerLink: [
         {
-          name: "Visit project repo",
-          url: "https://github.com/rakeshNaini1552/LEA-judiciary-management-system"
-        }
-      ]
-    },
-    {
-      projectName: "Pharmacy Medicine Supply Management System",
-      projectDesc: "Java microservices-based system for managing pharmacy medicine supply chains, built as 5 independently deployable Spring services.",
-      footerLink: [
-        {
-          name: "Visit project repo",
+          name: "Code",
           url: "https://github.com/rakeshNaini1552/pharmacy-medicine-supply-management-system"
         }
       ]
+    },
+    {
+      projectName: "LEA case management",
+      span: 6,
+      projectDesc:
+        "A web app where clients and lawyers handle a case together, with chat and video calls built in.",
+      uses: ["JavaScript", "Node.js", "MongoDB"],
+      diagram: {
+        nodes: {
+          client: ["Client", 0, 0],
+          lawyer: ["Lawyer", 0, 2],
+          app: ["Express app", 1, 1],
+          db: ["MongoDB", 2, 1],
+          chat: ["Chat", 2, 0],
+          video: ["Video calls", 2, 2]
+        },
+        links: [
+          ["client", "app", "both"],
+          ["lawyer", "app", "both"],
+          ["app", "chat"],
+          ["app", "db", "both"],
+          ["app", "video"]
+        ]
+      },
+      footerLink: [
+        {
+          name: "Code",
+          url: "https://github.com/rakeshNaini1552/LEA-judiciary-management-system"
+        }
+      ]
     }
-  ],
-  display: true // Set false to hide this section, defaults to true
+  ]
 };
 
-// Your top 3 proficient stacks/tech experience
-
-const techStack = {
-  viewSkillBars: true, //Set it to true to show Proficiency Section
-  experience: [
-    {
-      Stack: "Frontend", //Insert stack or technology you have experience in
-      progressPercentage: "75%" //Insert relative proficiency in percentage
-    },
-    {
-      Stack: "Backend",
-      progressPercentage: "90%"
-    },
-    {
-      Stack: "Problem solving",
-      progressPercentage: "80%"
-    },
-    {
-      Stack: "Leadership",
-      progressPercentage: "84%"
-    },
-    {
-      Stack: "Software expertise",
-      progressPercentage: "90%"
-    },
-    {
-      Stack: "Data analysis",
-      progressPercentage: "85%"
-    }
-  ],
-  displayCodersrank: true // Set true to display codersrank badges section need to changes your username in src/containers/skillProgress/skillProgress.js:17:62, defaults to false
-};
-
-
-/* Your Open Source Section to View Your Github Pinned Projects
-To know how to get github key look at readme.md */
-
+// Repositories pinned on GitHub, read from public/profile.json (see fetch.js).
+// Ones already shown above are left out; with nothing else to show, this hides itself.
 const openSource = {
-  showGithubProfile: "true", // Set true or false to show Contact profile using Github, defaults to true
-  display: true // Set false to hide this section, defaults to true
+  display: true
 };
-
-
-// Achievement Section
-// Include certificates, talks etc
-
-const achievementSection = {
-  title: emoji("Achievements And Certifications 🏆 "),
-  subtitle:
-    "Achievements, Certifications, Award Letters and Some Cool Stuff that I have done !",
-
-  achievementsCards: [
-    {
-      title: "AWS certified - Developer Associate",
-      subtitle:
-        " proficiency in writing applications with AWS service APIs, AWS CLI, and SDKs; using containers; and deploying with a CI/CD pipeline. Badge owners are able to develop, deploy, and debug cloud-based applications that follow AWS best practices.",
-      image: require("./assets/images/aws.png"),
-      imageAlt: "",
-      footerLink: [
-        {
-          name: "View certificate of completion",
-          url: "https://www.credly.com/badges/35822e6a-3a74-4508-884b-d89367f19f39/linked_in?t=sp9bsb"
-        }
-      ]
-    },
-    {
-      title: "Wells Fargo Software Engineering Simulation",
-      subtitle:
-        "Proficiency in System design, ResfulAPI, Spring.",
-      image: require("./assets/images/wellsFargo.png"),
-      imageAlt: "Google Assistant Action Logo",
-      footerLink: [
-        {
-          name: "View certificate of completion",
-          url: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/nkmk7gJitYs4TBvoA/9Wvq4L2WCFQDyyPp3_nkmk7gJitYs4TBvoA_eTyfdZkqdb3o2QAo4_1754437654187_completion_certificate.pdf"
-        }
-      ]
-    },
-    {
-      title: "Software Engineering Job Simulation - JPMorgan Chase & Co's",
-      subtitle:
-        "Proficiency in Apache Kafka, ResfulAPI, Spring, H2.",
-      image: require("./assets/images/kafka.png"),
-      imageAlt: "Google Assistant Action Logo",
-      footerLink: [
-        {
-          name: "View certificate of completion",
-          url: "https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/J.P.%20Morgan/E6McHJDKsQYh79moz_JPMorgan%20Chase%20&%20Co_eTyfdZkqdb3o2QAo4_1729731006939_completion_certificate.pdf"
-        }
-      ]
-    }
-  ],
-  display: true // Set false to hide this section, defaults to true
-};
-
-
-
-
-// Resume Section
-const resumeSection = {
-  title: "Resume",
-  subtitle: "Checkout my resume",
-  // Please Provide with Your Podcast embeded Link
-  display: true // Set false to hide this section, defaults to true
-};
-
-const contactInfo = {
-  title: emoji("Contact Me ☎️"),
-  subtitle:
-    "Discuss a project or just want to say hi? do drop a mail.",
-  number:"+1(469)325-3162",
-  email_address: "rakeshmudhiraj591@gmail.com"
-};
-
-
-const isHireable = true; // Set false if you are not looking for a job. Also isHireable will be display as Open for opportunities: Yes/No in the GitHub footer
 
 export {
-  illustration,
-  greeting,
-  socialMediaLinks,
-  splashScreen,
-  skillsSection,
-  educationInfo,
-  techStack,
-  workExperiences,
-  openSource,
+  intro,
+  showOpenToWork,
+  newJobs,
+  ended,
+  moreEducation,
+  moreSkills,
+  certificateLinks,
+  moreCertificates,
+  contact,
   bigProjects,
-  achievementSection,
-  contactInfo,
-  isHireable,
-  resumeSection
+  openSource
 };

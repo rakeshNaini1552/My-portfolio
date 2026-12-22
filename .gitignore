@@ -28,3 +28,8 @@ yarn-error.log*
 #user generated content
 public/profile.json
 public/blogs.json
+
+# made from resume/resume.docx before each start, build and test
+src/resume.json
+public/resume.docx
+public/resume.pdf
