@@ -110,7 +110,7 @@ export default function OrderFlow() {
   const busy = status.kind === "down" || status.kind === "recovering";
   const [headline, detail] = describe(status);
   return (
-    <section className={`tile flow s8 is-${status.kind}`} ref={root}>
+    <section className={`tile flow s12 is-${status.kind}`} ref={root}>
       <div className="flow-top">
         <div>
           <h2>{headline}</h2>

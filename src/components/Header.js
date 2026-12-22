@@ -6,6 +6,7 @@ import {profile} from "../profile";
 const LINKS = [
   {id: "experience", label: "Experience", show: true},
   {id: "skills", label: "Skills", show: true},
+  {id: "education", label: "Education", show: true},
   {id: "projects", label: "Projects", show: bigProjects.display},
   {id: "contact", label: "Contact", show: true}
 ].filter(l => l.show);

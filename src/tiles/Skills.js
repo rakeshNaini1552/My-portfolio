@@ -13,9 +13,8 @@ export default function Skills({skill, onPick}) {
   const projects = using(bigProjects.projects).map(p => p.projectName);
 
   return (
-    <section className="tile skills s12" id="skills">
+    <section className="tile skills s12" aria-labelledby="skills">
       <div className="skills-side">
-        <h2>Skills</h2>
         {skill ? (
           <div className="skills-answer">
             <p className="skills-name">{skill}</p>

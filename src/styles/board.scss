@@ -69,9 +69,20 @@
 
 .board-title {
   grid-column: 1 / -1;
-  padding: 52px var(--pad) 12px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 48px var(--pad) 8px;
   font-size: clamp(2rem, 3.4vw, 3rem);
   letter-spacing: -0.03em;
+
+  // a rule to the edge marks where each section starts
+  &::after {
+    content: "";
+    flex: 1;
+    min-width: 0;
+    border-top: 2px solid var(--line);
+  }
 }
 
 .tile {
@@ -323,19 +334,45 @@ a.tile:hover {
 .experience {
   display: flex;
   flex-direction: column;
-  h2 {
-    color: var(--soft);
-    font-size: 1.1875rem;
-  }
+}
+
+.logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  padding: 0.08em;
+  border-radius: 0.22em;
+  object-fit: contain;
+  background: #fff; // logos are drawn for white, in either theme
+  color: #0b1a29;
+  font-style: normal;
+  line-height: 1;
+}
+
+.logo.is-wide {
+  width: 2.6em;
+  padding: 0.1em 0.16em;
+}
+
+span.logo {
+  padding: 0;
+
+  // the initial, sized inside its own square
+  font-weight: 650;
+  text-indent: 0;
 }
 
 .job {
   flex: 1;
-  margin: 26px 0 36px;
+  margin: 0 0 36px;
   animation: job 0.35s ease-out;
 
   h3 {
-    margin-left: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
     font-size: clamp(2rem, 3.7vw, 3.4rem);
     font-weight: 560;
     line-height: 1.04;
@@ -404,6 +441,10 @@ a.tile:hover {
 }
 
 .timeline button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
   position: absolute;
   top: 0;
   height: 100%;
@@ -415,7 +456,24 @@ a.tile:hover {
   font-weight: 550;
   transition: background 0.2s, opacity 0.3s;
 
-  span {
+  .logo {
+    width: 24px;
+    height: 24px;
+    padding: 2px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+  }
+
+  .logo.is-wide {
+    width: 56px;
+  }
+
+  span.logo {
+    display: grid;
+    padding: 0;
+  }
+
+  span:not(.logo) {
     display: block;
     overflow: hidden;
     max-height: 3.5em;
@@ -647,12 +705,27 @@ a.tile:hover {
   color: var(--soft);
 }
 
+.diagram-wrap {
+  margin-top: auto;
+}
+
+.diagram-note {
+  min-height: 6.4em; // room for the longest answer, so picking moves nothing
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.diagram-tech {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
 .diagram {
   container-type: inline-size;
   display: flex;
   justify-content: center;
   width: 100%;
-  margin: auto 0;
   padding: 6px 0;
 
   svg {
@@ -703,7 +776,32 @@ a.tile:hover {
   }
 }
 
+.is-on .wire {
+  stroke: var(--accent-ink);
+}
+
 .node {
+  cursor: pointer;
+  outline: none;
+
+  &:hover rect {
+    stroke: var(--accent-ink);
+  }
+
+  &:focus-visible rect {
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+
+  &.is-on rect {
+    fill: var(--accent);
+    stroke: var(--accent-ink);
+  }
+
+  &.is-on text {
+    fill: #0b1a29;
+  }
+
   rect {
     fill: var(--raise);
     stroke: var(--line);
@@ -741,19 +839,12 @@ a.tile:hover {
 
 .contact {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 48px;
-  min-height: 380px;
+  gap: 16px 32px;
   background: var(--accent);
   color: #0b1a29;
-
-  h2 {
-    font-size: clamp(2rem, 3.4vw, 3rem);
-    font-weight: 560;
-    letter-spacing: -0.035em;
-    margin-bottom: 6px;
-  }
 
   :focus-visible {
     outline-color: #0b1a29;
@@ -761,15 +852,14 @@ a.tile:hover {
 }
 
 .contact-email {
-  font-size: clamp(1.75rem, 4.15vw, 4rem);
-  font-weight: 560;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
+  font-size: clamp(1.1875rem, 2vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 
   &:hover {
     text-decoration: underline;
-    text-decoration-thickness: 0.05em;
-    text-underline-offset: 0.14em;
+    text-underline-offset: 0.2em;
   }
 }
 
@@ -777,13 +867,13 @@ a.tile:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 26px;
+  gap: 10px 24px;
   font-weight: 600;
 
   button {
-    min-height: 48px;
-    padding: 0 20px;
-    border-radius: 14px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 12px;
     background: #0b1a29;
     color: #fff;
   }
@@ -811,7 +901,7 @@ a.tile:hover {
 /* Holds the tile still while you move between jobs */
 @media (min-width: 1101px) {
   .experience {
-    min-height: 664px;
+    min-height: 620px;
   }
 }
 
@@ -878,8 +968,9 @@ a.tile:hover {
     padding: 0 8px;
     font-size: 1rem;
 
-    &:last-child {
-      display: none; // the contact tile and email button cover it
+    &[href="#education"],
+    &[href="#contact"] {
+      display: none; // no room; both are a short scroll away
     }
   }
 
@@ -968,9 +1059,5 @@ a.tile:hover {
 
   .skills-groups {
     columns: 1;
-  }
-
-  .contact {
-    min-height: 330px;
   }
 }

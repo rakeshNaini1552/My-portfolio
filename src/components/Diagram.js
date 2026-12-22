@@ -40,7 +40,7 @@ function route([ax, ay], [bx, by], {w, h}, flip) {
   return pts.map(p => back(p).join(" ")).join(" L ");
 }
 
-function Drawing({nodes, links, size, flip}) {
+function Drawing({nodes, links, size, flip, picked, onPick}) {
   const at = Object.keys(nodes).reduce((all, id) => {
     const [, c, r] = nodes[id];
     all[id] = flip
@@ -60,7 +60,10 @@ function Drawing({nodes, links, size, flip}) {
       {links.map(([a, b, both], i) => {
         const d = `M ${route(at[a], at[b], size, flip)}`;
         return (
-          <g key={a + b}>
+          <g
+            key={a + b}
+            className={a === picked || b === picked ? "is-on" : ""}
+          >
             <path className="wire" d={d} />
             <path
               className="pulse"
@@ -75,7 +78,20 @@ function Drawing({nodes, links, size, flip}) {
         );
       })}
       {Object.keys(nodes).map(id => (
-        <g key={id} className="node">
+        <g
+          key={id}
+          className={`node ${id === picked ? "is-on" : ""}`}
+          role="button"
+          tabIndex="0"
+          aria-label={nodes[id][0]}
+          aria-pressed={id === picked}
+          onClick={() => onPick(id === picked ? null : id)}
+          onKeyDown={e => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            onPick(id === picked ? null : id);
+          }}
+        >
           <rect
             x={at[id][0] - size.w / 2}
             y={at[id][1] - size.h / 2}
@@ -95,6 +111,7 @@ function Drawing({nodes, links, size, flip}) {
 export default function Diagram({name, nodes, links}) {
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
+  const [picked, setPicked] = useState(null);
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return undefined;
     const o = new IntersectionObserver(([e]) => setSeen(e.isIntersecting));
@@ -105,15 +122,35 @@ export default function Diagram({name, nodes, links}) {
   const label = `How ${name} works: ${links
     .map(([a, b]) => `${nodes[a][0]} to ${nodes[b][0]}`)
     .join(", ")}.`;
+  const node = picked && nodes[picked];
+  const pick = {picked, onPick: setPicked};
   return (
-    <div
-      ref={ref}
-      role="img"
-      aria-label={label}
-      className={`diagram cols-${Math.ceil(columns)} ${seen ? "is-seen" : ""}`}
-    >
-      <Drawing nodes={nodes} links={links} size={ACROSS} />
-      <Drawing nodes={nodes} links={links} size={DOWN} flip />
+    <div className="diagram-wrap">
+      <div
+        ref={ref}
+        role="group"
+        aria-label={label}
+        className={`diagram cols-${Math.ceil(columns)} ${
+          seen ? "is-seen" : ""
+        }`}
+      >
+        <Drawing nodes={nodes} links={links} size={ACROSS} {...pick} />
+        <Drawing nodes={nodes} links={links} size={DOWN} flip {...pick} />
+      </div>
+      <div className="diagram-note" aria-live="polite">
+        {node ? (
+          <>
+            <p>
+              <strong>{node[0]}.</strong> {node[3]}
+            </p>
+            <p className="diagram-tech">{node[4]}</p>
+          </>
+        ) : (
+          <p className="diagram-tech">
+            Select a box to see what that part does.
+          </p>
+        )}
+      </div>
     </div>
   );
 }

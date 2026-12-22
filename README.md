@@ -41,3 +41,8 @@ npm run build
 ```
 
 To show repositories pinned on GitHub, copy `env.example` to `.env` and fill it in.
+
+## Company logos
+
+Put the image in `src/assets/logos/` and add it to `companyLogos` in `src/portfolio.js`,
+under the company name as the résumé writes it. A company without one shows its initial.

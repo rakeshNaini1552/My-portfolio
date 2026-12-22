@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import {profile} from "../profile";
 import {toRange} from "./dates";
+import Logo from "../components/Logo";
 
 const jobs = profile.jobs.map(job => ({
   ...job,
@@ -53,17 +54,19 @@ export default function Experience({skill}) {
 
   return (
     <section
-      className={`tile experience s8 ${jobs.some(lit) ? "" : "is-dim"}`}
-      id="experience"
+      className={`tile experience s12 ${jobs.some(lit) ? "" : "is-dim"}`}
+      aria-labelledby="experience"
     >
-      <h2>Experience</h2>
       <div
         className="job"
         role="tabpanel"
         aria-labelledby={`job-${open}`}
         key={open}
       >
-        <h3>{job.company}</h3>
+        <h3>
+          <Logo company={job.company} />
+          {job.company}
+        </h3>
         <p className="job-role">
           {job.role} <span>{job.date}</span>
         </p>
@@ -108,6 +111,7 @@ export default function Experience({skill}) {
               }}
               onClick={() => setOpen(i)}
             >
+              <Logo company={j.company} />
               <span>{j.company}</span>
             </button>
           ))}
