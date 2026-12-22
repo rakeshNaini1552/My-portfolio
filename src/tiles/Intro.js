@@ -44,9 +44,11 @@ export function Elsewhere() {
       <a href={profile.github} target="_blank" rel="noopener noreferrer">
         GitHub <OutIcon />
       </a>
-      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-        LinkedIn <OutIcon />
-      </a>
+      {profile.linkedin && (
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+          LinkedIn <OutIcon />
+        </a>
+      )}
       <button type="button" onClick={copy}>
         <span aria-live="polite">{message || "Copy email address"}</span>
       </button>

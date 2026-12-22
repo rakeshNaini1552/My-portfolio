@@ -21,11 +21,6 @@ export default function Contact() {
         <button type="button" onClick={copy}>
           <span aria-live="polite">{message || "Copy address"}</span>
         </button>
-        {profile.phone && (
-          <a href={`tel:+1${profile.phone.replace(/\D/g, "").slice(-10)}`}>
-            {profile.phone}
-          </a>
-        )}
       </div>
     </section>
   );

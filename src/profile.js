@@ -4,6 +4,7 @@ import highlights from "./highlights.json";
 import {
   bigProjects,
   certificateLinks,
+  contact,
   ended,
   intro,
   moreCertificates,
@@ -105,8 +106,7 @@ export const profile = {
     (highlights.pitch && highlights.pitch.text) ||
     withoutRole.charAt(0).toUpperCase() + withoutRole.slice(1),
   email: resume.email,
-  phone: resume.phone,
-  linkedin: resume.linkedin,
+  linkedin: contact.linkedin,
   github: resume.github,
   resumeFile: `${process.env.PUBLIC_URL}/${resume.file}`,
   jobs,

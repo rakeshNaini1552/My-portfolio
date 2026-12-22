@@ -81,7 +81,8 @@ const moreCertificates = [
 
 const contact = {
   title: "Let's talk",
-  text: "About a role, a project, or just to say hello."
+  text: "About a role, a project, or just to say hello.",
+  linkedin: "https://www.linkedin.com/in/rakeshn591/" // empty hides the link
 };
 
 /* Projects

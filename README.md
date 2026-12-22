@@ -5,12 +5,13 @@ A bento-grid portfolio built with React. The résumé drives it: replace one fil
 ## Update the site from a new résumé
 
 1. Save the résumé as `resume.docx`.
-2. Put it in the `resume` folder, replacing the old one. On github.com you can do this with **Add file > Upload files**.
-3. Commit. The next build reads it and updates the name, contact details, timeline, jobs, skills, education and the file behind the Résumé button.
+2. Put it in the `resume` folder, replacing the old one.
+3. Run `npm run build`. This takes your phone number and LinkedIn out of the file.
+4. Commit. The next build reads it and updates the name, contact details, timeline, jobs, skills, education and the file behind the Résumé button.
 
 If the file can't be read, the build stops and says why, and the live site stays as it was.
 
-To have the Résumé button open a PDF, add `resume/resume.pdf` as well. Remember to replace both files together, because the text always comes from the `.docx`.
+Don't upload a résumé on github.com directly: it would be public with your number in it, and stay in the history. The site itself is always safe, because every build cleans the copy it offers. Keep your full résumé somewhere else.
 
 ### What the résumé needs to look like
 

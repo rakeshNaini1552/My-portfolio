@@ -26,3 +26,13 @@ it("has dated jobs, newest first, each with a role", () => {
 it("offers no skill button that leads nowhere", () => {
   profile.skillGroups.forEach(g => expect(g.skills.length).toBeGreaterThan(0));
 });
+
+it("keeps the phone number out of the site and the résumé it offers", () => {
+  const fs = require("fs");
+  const {personal} = require("../scripts/cleanResume");
+  expect(personal(fs.readFileSync("public/resume.docx"))).toEqual([]);
+  expect(personal(fs.readFileSync("resume/resume.docx"))).toEqual([]);
+  expect(JSON.stringify(profile)).not.toMatch(
+    /\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}/
+  );
+});

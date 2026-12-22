@@ -1,11 +1,11 @@
 /* Runs before every start, build and test.
-   Reads resume/resume.docx into src/resume.json and puts the file itself where
-   the Résumé button can open it. If resume/resume.pdf exists, the button opens
-   that instead; the text always comes from the .docx.
+   Takes the phone number and LinkedIn out of resume/resume.docx, reads it into
+   src/resume.json, and puts the file where the Résumé button can open it.
    Then brings src/highlights.json, the short version of each job, up to date. */
 const fs = require("fs");
 const path = require("path");
 const {parseResume, problems} = require("./parseResume");
+const {cleanResume, personal} = require("./cleanResume");
 const {summarize} = require("./summarize");
 require("dotenv").config();
 
@@ -16,7 +16,23 @@ if (!fs.existsSync(source)) {
   console.error("Put your résumé at resume/resume.docx, then run this again.");
   process.exit(1);
 }
-const resume = parseResume(fs.readFileSync(source));
+let file = fs.readFileSync(source);
+const taken = personal(file);
+if (taken.length) {
+  file = cleanResume(file);
+  const left = personal(file);
+  if (left.length) {
+    console.error(
+      `resume/resume.docx still shows your ${left.join(
+        " and "
+      )}. Remove it in Word, then run this again.`
+    );
+    process.exit(1);
+  }
+  fs.writeFileSync(source, file); // the repository is public too
+  console.log(`Removed from resume/resume.docx: ${taken.join(", ")}.`);
+}
+const resume = parseResume(file);
 const wrong = problems(resume);
 if (wrong.length) {
   console.error(
@@ -24,14 +40,10 @@ if (wrong.length) {
   );
   process.exit(1);
 }
-const kind = fs.existsSync(at("resume", "resume.pdf")) ? "pdf" : "docx";
-["pdf", "docx"].forEach(k =>
-  fs.rmSync(at("public", `resume.${k}`), {force: true})
-);
-fs.copyFileSync(at("resume", `resume.${kind}`), at("public", `resume.${kind}`));
+fs.writeFileSync(at("public", "resume.docx"), file);
 fs.writeFileSync(
   at("src", "resume.json"),
-  `${JSON.stringify({...resume, file: `resume.${kind}`}, null, 2)}\n`
+  `${JSON.stringify({...resume, file: "resume.docx"}, null, 2)}\n`
 );
 console.log(
   `Résumé read: ${resume.experience.length} jobs, ${resume.skills.length} skill groups, ${resume.education.length} degree(s).`
