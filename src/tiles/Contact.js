@@ -8,9 +8,9 @@ export default function Contact() {
   const [user, host] = email.split("@");
   const [message, copy] = useCopy(email);
   return (
-    <section className="tile contact s8" id="contact">
+    <section className="tile contact s12" aria-labelledby="contact">
       <div>
-        <h2>{contact.title}</h2>
+        <h3>{contact.title}</h3>
         <p>{contact.text}</p>
       </div>
       <a className="contact-email" href={`mailto:${email}`}>

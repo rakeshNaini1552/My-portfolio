@@ -42,6 +42,19 @@ const moreSkills = {
   "Cloud Platforms": ["AWS", "Azure"]
 };
 
+// Company logos, by the name the résumé uses. A company without one gets its initial.
+const companyLogos = {
+  McKesson: require("./assets/logos/mckesson.png"),
+  Walmart: require("./assets/logos/walmart.svg").default,
+  Cognizant: require("./assets/logos/cognizant.svg").default,
+  "Bon Secours Mercy Health": require("./assets/logos/bon-secours.jpg"),
+  "Bank of Montreal": require("./assets/logos/bmo.jpg"),
+  AstraZeneca: require("./assets/logos/astrazeneca.jpg")
+};
+
+// Logos that are a name rather than a symbol get a wider space
+const wideLogos = ["Cognizant"];
+
 // Badges and links for certificates, matched by words in the résumé's line
 const certificateLinks = [
   {
@@ -73,8 +86,9 @@ const contact = {
 
 /* Projects
    span:    how many of the grid's 12 columns the tile takes; keep each row at 12
-   diagram: how the project works. Nodes sit on a grid ([column, row], from 0);
-            links are [from, to], plus "both" when traffic runs both ways */
+   diagram: how the project works. A node is [label, column, row, what it does,
+            technology], on a grid counted from 0; the last two show on click.
+            Links are [from, to], plus "both" when traffic runs both ways */
 const bigProjects = {
   display: true,
   title: "Projects",
@@ -96,14 +110,62 @@ const bigProjects = {
       ],
       diagram: {
         nodes: {
-          web: ["Web app", 0, 1],
-          api: ["FastAPI", 1, 1],
-          db: ["PostgreSQL", 2, 0],
-          worker: ["Worker", 3, 1],
-          jobs: ["Job sources", 4, 0],
-          redis: ["Redis", 2, 2],
-          ai: ["AI models", 4, 2],
-          clock: ["Scheduler", 1, 2]
+          web: [
+            "Web app",
+            0,
+            1,
+            "Where I see matches, edit drafts and track applications on a board.",
+            "React, TypeScript"
+          ],
+          api: [
+            "FastAPI",
+            1,
+            1,
+            "Serves the web app, handles sign-in and answers questions about my search.",
+            "FastAPI, SQLAlchemy"
+          ],
+          db: [
+            "PostgreSQL",
+            2,
+            0,
+            "Stores jobs, scores, applications and an audit log of what the system did.",
+            "PostgreSQL, pgvector"
+          ],
+          worker: [
+            "Worker",
+            3,
+            1,
+            "Does the slow work: collecting jobs, scoring them, drafting documents and sending email.",
+            "Celery"
+          ],
+          jobs: [
+            "Job sources",
+            4,
+            0,
+            "Official hiring-system APIs such as Greenhouse and Lever, plus job feeds and aggregators.",
+            "Rate-limited HTTP"
+          ],
+          redis: [
+            "Redis",
+            2,
+            2,
+            "Queues tasks for the worker, and handles caching and rate limits.",
+            "Redis"
+          ],
+          ai: [
+            "AI models",
+            4,
+            2,
+            "Writes drafts and explains scores. Without any AI key, the platform falls back to plain rules.",
+            "Ollama, OpenRouter, Gemini, Claude, OpenAI"
+          ],
+          clock: [
+            "Scheduler",
+            1,
+            2,
+            "Starts the daily job sweep and the checks in between.",
+            "Celery beat"
+          ]
         },
         links: [
           ["web", "api"],
@@ -141,14 +203,62 @@ const bigProjects = {
       ],
       diagram: {
         nodes: {
-          web: ["React app", 0, 1],
-          gate: ["Gateway", 1, 1],
-          users: ["Users", 1, 0],
-          orders: ["Orders", 2, 1],
-          products: ["Products", 2, 0],
-          ai: ["AI service", 2, 2],
-          kafka: ["Kafka", 3, 1],
-          stock: ["Inventory", 4, 1]
+          web: [
+            "React app",
+            0,
+            1,
+            "Sign up, browse products, place orders and see recommendations.",
+            "React, Nginx"
+          ],
+          gate: [
+            "Gateway",
+            1,
+            1,
+            "The single way in: checks the sign-in token and routes each request.",
+            "Spring Cloud Gateway, JWT"
+          ],
+          users: [
+            "Users",
+            1,
+            0,
+            "Registration, sign-in and user records.",
+            "Spring Boot, PostgreSQL"
+          ],
+          orders: [
+            "Orders",
+            2,
+            1,
+            "Creates orders, publishes them to Kafka and updates their status from the replies.",
+            "Spring Boot, Feign, Resilience4j"
+          ],
+          products: [
+            "Products",
+            2,
+            0,
+            "The product catalog that orders are priced from.",
+            "Spring Boot, PostgreSQL"
+          ],
+          ai: [
+            "AI service",
+            2,
+            2,
+            "Recommends products without holding up the order, and offers plain-language search.",
+            "FastAPI, LangChain, Llama 3.3"
+          ],
+          kafka: [
+            "Kafka",
+            3,
+            1,
+            "Carries order events between services, so no central coordinator is needed.",
+            "Kafka"
+          ],
+          stock: [
+            "Inventory",
+            4,
+            1,
+            "Checks stock for each order and replies with confirmed or rejected.",
+            "Spring Boot, PostgreSQL"
+          ]
         },
         links: [
           ["web", "gate"],
@@ -175,11 +285,41 @@ const bigProjects = {
       uses: ["Python", "FastAPI", "React", "Docker", "REST"],
       diagram: {
         nodes: {
-          web: ["React app", 0, 1],
-          api: ["FastAPI", 1, 1],
-          bert: ["DistilBERT", 2, 0],
-          bayes: ["Naive Bayes", 2, 2],
-          out: ["Verdict", 3, 1]
+          web: [
+            "React app",
+            0,
+            1,
+            "Type a review and choose which model reads it.",
+            "React, Vite"
+          ],
+          api: [
+            "FastAPI",
+            1,
+            1,
+            "One endpoint for each model, returning the verdict with a confidence score.",
+            "FastAPI, Pydantic"
+          ],
+          bert: [
+            "DistilBERT",
+            2,
+            0,
+            "A pretrained transformer that reads words in context. About 91% accurate.",
+            "Hugging Face Transformers"
+          ],
+          bayes: [
+            "Naive Bayes",
+            2,
+            2,
+            "A small, fast model I trained on 1,000 labeled reviews. About 74% accurate.",
+            "scikit-learn"
+          ],
+          out: [
+            "Verdict",
+            3,
+            1,
+            "Positive or negative, and how sure the model is.",
+            "JSON"
+          ]
         },
         links: [
           ["web", "api"],
@@ -208,12 +348,48 @@ const bigProjects = {
       uses: ["Python", "FastAPI", "React", "Docker", "REST"],
       diagram: {
         nodes: {
-          web: ["React app", 0, 1],
-          api: ["FastAPI", 1, 1],
-          blip: ["BLIP", 2.5, 0],
-          cnn: ["ResNet50", 2, 2],
-          lstm: ["LSTM", 3, 2],
-          out: ["Caption", 4, 1]
+          web: [
+            "React app",
+            0,
+            1,
+            "Drop in a picture and pick a model.",
+            "React, Vite"
+          ],
+          api: [
+            "FastAPI",
+            1,
+            1,
+            "Takes the image and sends it to the chosen model.",
+            "FastAPI, PyTorch"
+          ],
+          blip: [
+            "BLIP",
+            2.5,
+            0,
+            "The pretrained model behind the live demo.",
+            "BLIP by Salesforce"
+          ],
+          cnn: [
+            "ResNet50",
+            2,
+            2,
+            "Turns the picture into 2,048 numbers that describe it.",
+            "ResNet50, frozen"
+          ],
+          lstm: [
+            "LSTM",
+            3,
+            2,
+            "My own decoder that writes the caption word by word. It runs locally, not in the live demo.",
+            "PyTorch, Flickr8k"
+          ],
+          out: [
+            "Caption",
+            4,
+            1,
+            "One sentence describing the picture.",
+            "Plain text"
+          ]
         },
         links: [
           ["web", "api"],
@@ -243,11 +419,41 @@ const bigProjects = {
       uses: ["Java", "Spring Boot", "REST"],
       diagram: {
         nodes: {
-          portal: ["Portal", 0, 1],
-          supply: ["Supply", 1, 0],
-          visits: ["Schedules", 1, 2],
-          stock: ["Stock", 2, 1],
-          auth: ["Sign-in", 3, 1]
+          portal: [
+            "Portal",
+            0,
+            1,
+            "The web front end that calls the other services.",
+            "Spring Boot, Feign"
+          ],
+          supply: [
+            "Supply",
+            1,
+            0,
+            "Works out how much of each medicine goes to pharmacies, based on demand.",
+            "Spring Boot"
+          ],
+          visits: [
+            "Schedules",
+            1,
+            2,
+            "Plans when medical representatives visit doctors.",
+            "Spring Boot"
+          ],
+          stock: [
+            "Stock",
+            2,
+            1,
+            "Keeps the medicine stock counts and updates them.",
+            "Spring Boot, H2"
+          ],
+          auth: [
+            "Sign-in",
+            3,
+            1,
+            "Issues sign-in tokens. Every other service checks them here.",
+            "Spring Security, JWT"
+          ]
         },
         links: [
           ["portal", "supply"],
@@ -269,23 +475,51 @@ const bigProjects = {
       projectName: "LEA case management",
       span: 6,
       projectDesc:
-        "A web app where clients and lawyers handle a case together, with chat and video calls built in.",
+        "A web app where clients choose a lawyer and both keep track of the case in one place.",
       uses: ["JavaScript", "Node.js", "MongoDB"],
       diagram: {
         nodes: {
-          client: ["Client", 0, 0],
-          lawyer: ["Lawyer", 0, 2],
-          app: ["Express app", 1, 1],
-          db: ["MongoDB", 2, 1],
-          chat: ["Chat", 2, 0],
-          video: ["Video calls", 2, 2]
+          client: [
+            "Client",
+            0,
+            0,
+            "Registers, picks a lawyer and files the case details.",
+            "EJS pages"
+          ],
+          lawyer: [
+            "Lawyer",
+            0,
+            2,
+            "Sees assigned cases on a dashboard.",
+            "EJS pages"
+          ],
+          app: [
+            "Express app",
+            1,
+            1,
+            "Handles both sides of the site and their pages.",
+            "Node.js, Express"
+          ],
+          auth: [
+            "Sign-in",
+            2,
+            0,
+            "Email and password sign-in, with passwords stored hashed.",
+            "Passport, bcrypt"
+          ],
+          db: [
+            "MongoDB",
+            2,
+            2,
+            "Stores clients, lawyers and cases.",
+            "Mongoose"
+          ]
         },
         links: [
           ["client", "app", "both"],
           ["lawyer", "app", "both"],
-          ["app", "chat"],
-          ["app", "db", "both"],
-          ["app", "video"]
+          ["app", "auth"],
+          ["app", "db", "both"]
         ]
       },
       footerLink: [
@@ -314,6 +548,8 @@ export {
   certificateLinks,
   moreCertificates,
   contact,
+  companyLogos,
+  wideLogos,
   bigProjects,
   openSource
 };

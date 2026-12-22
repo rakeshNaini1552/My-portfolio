@@ -11,6 +11,12 @@ import Skills from "./tiles/Skills";
 import {ProjectTile, Pinned} from "./tiles/Projects";
 import Contact from "./tiles/Contact";
 
+const Title = ({id, children}) => (
+  <h2 className="board-title" id={id}>
+    {children}
+  </h2>
+);
+
 export default function App() {
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const [isDark, setIsDark] = useLocalStorage("isDark", prefersDark);
@@ -31,22 +37,30 @@ export default function App() {
           <Elsewhere />
         </div>
         <OrderFlow />
-        <Certificate />
+
+        <Title id="experience">Experience</Title>
         <Experience skill={skill} />
-        <Learning />
+
+        <Title id="skills">Skills</Title>
         <Skills skill={skill} onPick={setSkill} />
-        {bigProjects.display && (
-          <h2 className="board-title" id="projects">
-            {bigProjects.title}
-          </h2>
-        )}
-        {bigProjects.display &&
-          bigProjects.projects.map(p => (
-            <ProjectTile key={p.projectName} project={p} skill={skill} />
-          ))}
-        <Pinned />
-        <Contact />
+
+        <Title id="education">Education and certifications</Title>
+        <Certificate />
+        <Learning />
         <OtherCertificates />
+
+        {bigProjects.display && (
+          <>
+            <Title id="projects">{bigProjects.title}</Title>
+            {bigProjects.projects.map(p => (
+              <ProjectTile key={p.projectName} project={p} skill={skill} />
+            ))}
+            <Pinned />
+          </>
+        )}
+
+        <Title id="contact">Contact</Title>
+        <Contact />
       </main>
       <SkillBar skill={skill} onClear={() => setSkill(null)} />
     </>
