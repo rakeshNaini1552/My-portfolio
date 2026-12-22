@@ -1,0 +1,102 @@
+{
+  "pitch": {
+    "from": "231a573b3b401b48",
+    "text": "I build the backend systems that keep orders, insurance claims and trades moving, and get them moving again when something breaks."
+  },
+  "jobs": {
+    "Walmart": {
+      "from": "6a49820d9463693f",
+      "headline": "Built services that move Sam's Club orders from checkout to delivery, and rescue the ones that get stuck.",
+      "wins": [
+        {
+          "lead": "50K+",
+          "text": "orders handled every day"
+        },
+        {
+          "lead": "70%",
+          "text": "less manual work on stuck orders"
+        },
+        {
+          "lead": "40%",
+          "text": "faster recovery when something breaks"
+        },
+        {
+          "lead": "60%",
+          "text": "fewer payment reconciliation failures"
+        }
+      ]
+    },
+    "Bon Secours Mercy Health": {
+      "from": "9c4bcf1d3b8330c1",
+      "headline": "Built the services behind appointment scheduling, real-time insurance checks and claims.",
+      "wins": [
+        {
+          "lead": "~30%",
+          "text": "fewer insurance claims denied"
+        },
+        {
+          "lead": "Uninterrupted care",
+          "text": "through a critical payer transition with Anthem"
+        },
+        {
+          "lead": "HIPAA compliant",
+          "text": "patient records behind OAuth 2.0 and role-based access"
+        }
+      ]
+    },
+    "Bank of Montreal": {
+      "from": "15ac92126b64d979",
+      "headline": "Helped turn a banking monolith into microservices for trade execution and portfolio tracking.",
+      "wins": [
+        {
+          "lead": "High-volume trades",
+          "text": "processed to meet regulatory standards"
+        },
+        {
+          "lead": "Secure by design",
+          "text": "APIs with OAuth 2.1 and fine-grained access control"
+        },
+        {
+          "lead": "Disaster recovery",
+          "text": "in place across the Oracle databases"
+        }
+      ]
+    },
+    "Cognizant": {
+      "from": "3447597f5ced59ea",
+      "headline": "Built a platform that sets up cloud machines for engineering teams around the world, automatically.",
+      "wins": [
+        {
+          "lead": "Days to hours",
+          "text": "to get a new environment ready"
+        },
+        {
+          "lead": "Automatic alerts",
+          "text": "in place of manual monitoring, on AWS Lambda"
+        },
+        {
+          "lead": "Faster releases",
+          "text": "through automated build and test pipelines"
+        }
+      ]
+    },
+    "AstraZeneca": {
+      "from": "2342b9cb1b6ac697",
+      "headline": "Brought trial results, drug safety alerts and regulatory data together for safety teams worldwide.",
+      "wins": [
+        {
+          "lead": "One platform",
+          "text": "for data from many internal and external sources"
+        },
+        {
+          "lead": "Faster queries",
+          "text": "after fixing database bottlenecks"
+        },
+        {
+          "lead": "Quicker delivery",
+          "text": "with automated builds and deployments"
+        }
+      ]
+    }
+  }
+}

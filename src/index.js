@@ -1,6 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import "./index.css";
+import "@fontsource-variable/mona-sans/wdth.css";
+import "./styles/base.scss";
+import "./styles/board.scss";
 import App from "./App";
 import * as serviceWorker from "./serviceWorker";
 
